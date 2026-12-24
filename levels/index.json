@@ -27,6 +27,34 @@
       },
       "added": "2026-11-10",
       "sha256": "5ae45ee7cd29436eec33c59a6275c2515dfa05ae845132d92ef49a2ece2600d3"
+    },
+    {
+      "id": "bangkok-chaos-1907",
+      "name": "Bangkok chaos",
+      "cue": "Clear the night market",
+      "start": 18,
+      "speed": 1.2,
+      "weapon": {
+        "name": "Rubber wobblers",
+        "reload": 0.5,
+        "auto": false,
+        "pellets": 2,
+        "spread": 18,
+        "radius": 1.5,
+        "recoil": 0.4,
+        "sound": "shot",
+        "reticle": "ring",
+        "tint": "#ff5fb0"
+      },
+      "order": {
+        "job": "6b4f364f-8035-41b1-9d4c-3f643b3503c3",
+        "theme": "Bangkok chaos",
+        "weapon": "dildos",
+        "snacks": 18,
+        "faster": 20
+      },
+      "added": "2026-12-24",
+      "sha256": "6655ca7a8bf8af7338797a601f379b828e722682d2ed2552d2eee0bb0b7f0874"
     }
   ]
 }
