@@ -1,18 +1,18 @@
-// The kit a room painter gets as its third argument, built the same way as in painter.js (the game's worker), so the
+// The kit a room painter gets as its third argument, built the same way as in src/game.js (paintSwarmRoom), so the
 // check and the preview see what the game sees. Used by validate-level.mjs and preview-level.mjs.
 export const CTX_FN = ["fillRect", "strokeRect", "clearRect", "beginPath", "closePath", "moveTo", "lineTo", "arc", "arcTo", "ellipse", "rect",
   "quadraticCurveTo", "bezierCurveTo", "fill", "stroke", "clip", "save", "restore", "translate", "rotate", "scale",
   "createLinearGradient", "createRadialGradient", "fillText", "strokeText", "measureText", "setLineDash"];
 export const CTX_PROP = ["fillStyle", "strokeStyle", "lineWidth", "lineCap", "lineJoin", "miterLimit", "globalAlpha", "globalCompositeOperation", "font",
   "textAlign", "textBaseline", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY", "lineDashOffset"];
-// The same constants as index.html.
+// The same constants as src/game.js.
 export const K = {
   KK: 1, ZMAX: 1.4, DRIP: { x: 0.5, z: 0.6 }, BULB: { x: -0.45, z: 0.5 },
   PIPE: ["#2d3a3b", "#a6bdbb", "#5d7475", "#19201f"], RUST: ["#3a2416", "#c07d48", "#7a4526", "#22130b"],
   IRON: ["#262524", "#8a8782", "#4c4a46", "#151413"], LCOL: ["255,60,50", "60,230,110", "70,130,255", "255,190,60", "255,90,200"],
 };
 
-// The room geometry for a W x H screen, as resize() in index.html computes it.
+// The room geometry for a W x H screen, as resize() in src/game.js computes it.
 export function geometry(W, H) {
   const sc = (z) => 1 / (1 + z * K.KK);
   const G = { cx: W / 2, hw: W * 0.75, sFar: sc(K.ZMAX), yFN: H * 1.03, yFF: H * 0.5, yCN: -H * 0.05, yCF: H * 0.15 };

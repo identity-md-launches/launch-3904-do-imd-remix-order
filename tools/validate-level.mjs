@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Checks Feed Squeek level files before they go into the game. Node 18 or newer, no install.
+// Checks level files before they go into the game (tools/build.mjs runs it). Node 18 or newer, no install.
 //   node tools/validate-level.mjs levels/<id>.js [more files]
-//   node tools/validate-level.mjs --json levels/<id>.js      one JSON result per file, for tools/ingest.mjs
+//   node tools/validate-level.mjs --json levels/<id>.js      one JSON result per file
 // A level file is public code that runs in every player's browser, so the check is strict: one FeedSqueek.level({...})
 // call with literal data, and a room painter that may only compute and draw (LEVELS.md, "What the check allows"). It
 // then runs the painter against a recording canvas at two screen sizes. Exit code 0 means every file passed.

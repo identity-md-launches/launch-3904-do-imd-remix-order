@@ -1,6 +1,6 @@
-# Feed Squeek levels
+# Level format
 
-This is the format for a level that the IMD swarm builds for a player. A level is one file, `levels/<id>.js`. It
+This is the level format of the original game, Feed Squeek; Sniper Bossman reads the same files. A level is one file, `levels/<id>.js`. It
 holds the room's look as a small drawing function, the starting snack count, the speed and, if the player asked for
 one, a weapon. `examples/flooded-arcade.js` is a complete level: start from it.
 
@@ -16,7 +16,8 @@ To see the room, render it (needs the npm package `@napi-rs/canvas`):
 node tools/preview-level.mjs levels/<id>.js preview.png
 ```
 
-Write only `levels/<id>.js`. The game's operator adds the level to `levels/index.json` after a review.
+To add a level, put the file in `levels/`, add its script tag to `index.html` before `src/game.js`, and give it a boss in
+`BOSSES` in `src/game.js` (without one it gets Grand Gouda). Then run `node tools/build.mjs`, which checks every level.
 
 ## The file
 
@@ -41,7 +42,7 @@ The file holds this one statement and nothing else. Every value except `paint` i
 
 The game calls `paint(c, r, k)` to draw the room on a black canvas of `k.W` x `k.H` CSS pixels. It paints again when
 the screen size changes, and a phone screen is tall, so draw from the kit's geometry, never from fixed pixel positions.
-The room has the same shape as the built-in rooms (`paintBoiler` and `paintXmas` in `index.html`):
+The room has the same shape as the built-in rooms (`paintBoiler` and `paintXmas` in `src/game.js`):
 
 - the back wall, from `k.G.cx - k.G.hw * k.G.sFar` to `k.G.cx + k.G.hw * k.G.sFar` across and from `k.G.yCF` to
   `k.G.yFF` down;
@@ -131,4 +132,4 @@ The level runs in every player's browser, so the painter is plain drawing code:
 - At 1440 x 900 and 390 x 844 the painter makes at least 40 drawing calls, no more than 120,000, and finishes in 3
   seconds. The file is 64 KB or less.
 
-The game also runs each painter in a separate worker with a time limit, and it skips a level whose painter fails.
+The game gives the painter a canvas that can only draw, and shows the boiler room when a painter fails.

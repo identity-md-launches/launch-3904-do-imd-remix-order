@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sniper Bossman</title>
+<meta name="description" content="A scope shooter: clear the runaway snacks, sweep up coins, then read the two attacks of each level's boss and win.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Sniper Bossman">
+<meta property="og:description" content="Clear the runaway snacks, sweep up coins, then read the two attacks of each level's boss and win.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./cover.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A cheese boss in a bowler hat throws a jar at the player's scope in a basement.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b0a09%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2224%22 fill=%22%2315120e%22 stroke=%22%23ffb45e%22 stroke-width=%224%22/%3E%3Cpath d=%22M32 4v10M32 50v10M4 32h10M50 32h10%22 stroke=%22%23ffb45e%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2222.5%22 cy=%2222.5%22 r=%226%22 fill=%22%23ffb45e%22/%3E%3Ccircle cx=%2241.5%22 cy=%2222.5%22 r=%226%22 fill=%22%23ffb45e%22/%3E%3Ccircle cx=%2222.5%22 cy=%2222.5%22 r=%222.8%22 fill=%22%23ff5fa8%22/%3E%3Ccircle cx=%2241.5%22 cy=%2222.5%22 r=%222.8%22 fill=%22%23ff5fa8%22/%3E%3Cellipse cx=%2232%22 cy=%2234%22 rx=%2213.5%22 ry=%2212%22 fill=%22%23ffb45e%22/%3E%3Cellipse cx=%2225%22 cy=%2238.5%22 rx=%226%22 ry=%224.6%22 fill=%22%23ffe3b8%22/%3E%3Cellipse cx=%2239%22 cy=%2238.5%22 rx=%226%22 ry=%224.6%22 fill=%22%23ffe3b8%22/%3E%3Ccircle cx=%2226.5%22 cy=%2231%22 r=%222.1%22 fill=%22%230b0a09%22/%3E%3Ccircle cx=%2237.5%22 cy=%2231%22 r=%222.1%22 fill=%22%230b0a09%22/%3E%3Ccircle cx=%2232%22 cy=%2235.6%22 r=%221.9%22 fill=%22%23ff5fa8%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/fonts.css">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main>
+<canvas id="game" role="img" aria-label="The room seen through a scope. Move with the mouse or the arrow keys, fire with a click or Space."></canvas>
+
+<div id="hud" hidden>
+  <div class="gauge floor">
+    <span class="lab">Snacks alive</span>
+    <span class="big count"><span id="count">14</span><small>/ <span id="cap">60</span></small></span>
+    <span class="bar"><i id="bar"></i></span>
+    <span class="auto" id="auto" hidden>Automatic: hold to fire</span>
+  </div>
+  <div class="gauge foe">
+    <span class="lab" id="bossName"></span>
+    <span class="bar thirds"><i id="bossBar"></i></span>
+    <span class="lenses" id="lenses"><i></i><i></i><i></i><span id="lensTxt"></span></span>
+  </div>
+  <div class="mid">
+    <p class="tally"><span><i class="coin" aria-hidden="true"></i>Coins <b id="coins">0</b></span><span><i class="tick" aria-hidden="true"></i>Tasks <b id="tasks">0</b></span></p>
+    <p class="wheelchip" id="wheelChip"><i></i><span id="wheelTxt">Squeektoshi</span></p>
+  </div>
+  <div class="gauge r">
+    <span class="lab">Time</span>
+    <span class="big" id="time">0:00.0</span>
+    <span class="sub"><span id="kills">0</span> down, <span id="born">0</span> born</span>
+  </div>
+</div>
+<p id="toast" role="status"></p>
+<div id="cue"><b id="cueT">Clear the floor</b><span id="cueS">They pair up. Every pair makes three more.</span></div>
+
+<section class="screen" id="title" aria-labelledby="gameName">
+  <div class="tcol">
+    <div class="hero">
+      <div><h1 id="gameName">Sniper Bossman</h1><p class="based">Based on Feed Squeek</p></div>
+      <p class="dek">Squeektoshi’s dinner grew arms and got loose. Any two snacks that meet will dance and make <b>three more</b>. Shoot them all before the floor hits sixty, then beat the boss.</p>
+      <button class="cord" id="start" type="button"><span class="line"></span><span class="knob"></span><span class="txt">Pull to start</span></button>
+      <ul class="keys">
+        <li class="fine"><kbd>Mouse</kbd> or <kbd>Arrows</kbd> aim</li>
+        <li class="fine"><kbd>Click</kbd> or <kbd>Space</kbd> fires</li>
+        <li class="touch">Drag to aim</li>
+        <li class="touch">Tap to fire</li>
+        <li>Sweep over coins to grab them</li>
+      </ul>
+    </div>
+    <div id="yard" aria-hidden="true"></div>
+    <div class="gallery" id="gallery">
+      <div class="gbar"><h2>Levels</h2><span id="gHint">Pick one, then start</span></div>
+      <div class="fan" id="fan"></div>
+    </div>
+  </div>
+  <aside class="guide" id="guide">
+    <h2>Read the boss</h2>
+    <div class="attack">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="14" stroke-dasharray="4 4"/><path class="fill" d="M18 17h12v3h1.500v12a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-12H18z"/></svg>
+      <p><strong>The throw</strong>A ring closes on a jar. Shoot the jar before it lands.</p>
+    </div>
+    <div class="attack">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 3v42M33 3v42"/><path class="fill" d="M16 4h16v22H16z"/><path d="M10 18l-6 6 6 6M38 18l6 6-6 6"/></svg>
+      <p><strong>The slam</strong>A red lane fills up. Move the scope out of it.</p>
+    </div>
+    <p class="after">After each attack the tray drops. Shoot then. Three hits on you break the scope.</p>
+    <h3>Tasks each round</h3>
+    <ul class="tasks" id="taskList"></ul>
+  </aside>
+</section>
+<button class="homebtn" id="homeBtn" type="button" aria-label="Back to the home screen" title="Home" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b0a09"/><circle cx="32" cy="32" r="24" fill="#15120e" stroke="#ffb45e" stroke-width="4"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10" stroke="#ffb45e" stroke-width="4" stroke-linecap="round"/><circle cx="22.5" cy="22.5" r="6" fill="#ffb45e"/><circle cx="41.5" cy="22.5" r="6" fill="#ffb45e"/><circle cx="22.5" cy="22.5" r="2.8" fill="#ff5fa8"/><circle cx="41.5" cy="22.5" r="2.8" fill="#ff5fa8"/><ellipse cx="32" cy="34" rx="13.5" ry="12" fill="#ffb45e"/><ellipse cx="25" cy="38.5" rx="6" ry="4.6" fill="#ffe3b8"/><ellipse cx="39" cy="38.5" rx="6" ry="4.6" fill="#ffe3b8"/><circle cx="26.5" cy="31" r="2.1" fill="#0b0a09"/><circle cx="37.5" cy="31" r="2.1" fill="#0b0a09"/><circle cx="32" cy="35.6" r="1.9" fill="#ff5fa8"/></svg></button>
+<canvas id="home" aria-hidden="true"></canvas>
+<button id="mute" type="button" hidden>Mute sound</button>
+
+<section class="screen" id="end" aria-labelledby="endTitle" hidden>
+  <div class="endcol">
+    <div class="endtop">
+      <div><h2 id="endTitle"></h2><p id="endKick"></p></div>
+      <div class="rank">
+        <span class="grade" id="grade"></span>
+        <div class="rankmeta"><span class="score" id="score"></span><span class="rtitle" id="rtitle"></span></div>
+      </div>
+    </div>
+    <dl class="haul"><div><dt><i class="coin" aria-hidden="true"></i>Coins this round</dt><dd id="endCoins"></dd></div><div><dt><i class="tick" aria-hidden="true"></i>Tasks this round</dt><dd id="endTasks"></dd></div></dl>
+    <div class="btns"><button class="go" id="next" type="button">Play the next level</button><button class="go" id="again" type="button">Play again</button></div>
+    <dl class="stats" id="endStats"></dl>
+    <div id="endGallery"></div>
+  </div>
+  <aside class="board">
+    <h3>Tasks</h3>
+    <ul class="tasks" id="endList"></ul>
+    <h3>Best runs</h3>
+    <ol id="boardList"></ol>
+    <p class="note" id="boardNote"></p>
+  </aside>
+</section>
+</main>
+<script src="./src/levels.js"></script>
+<script src="./levels/football-stadium-4f5d.js"></script>
+<script src="./levels/bangkok-chaos-1907.js"></script>
+<script src="./src/game.js"></script>
+</body>
+</html>

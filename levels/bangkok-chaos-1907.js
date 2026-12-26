@@ -4,7 +4,7 @@ FeedSqueek.level({
   cue: "Clear the night market",
   start: 18,
   speed: 1.2,
-  weapon: { name: "Rubber wobblers", reload: 0.5, auto: false, pellets: 2, spread: 18, radius: 1.5, recoil: 0.4, sound: "shot", reticle: "ring", tint: "#ff5fb0" },
+  weapon: { name: "Twin noodle popper", reload: 0.5, auto: false, pellets: 2, spread: 18, radius: 1.5, recoil: 0.4, sound: "shot", reticle: "ring", tint: "#ff5fb0" },
   paint: function (c, r, k) {
     const G = k.G, H = k.H, proj = k.proj, ceilY = k.ceilY, sc = k.sc, poly = k.poly, lerp = k.lerp, TAU = k.TAU, ZMAX = k.ZMAX;
     const xL = G.cx - G.hw * G.sFar, xR = G.cx + G.hw * G.sFar, yT = G.yCF, yB = G.yFF, wh = yB - yT, ww = xR - xL;
